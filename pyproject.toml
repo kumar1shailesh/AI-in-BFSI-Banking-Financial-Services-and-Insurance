@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bfsi-ai"
+version = "0.1.0"
+description = "BFSI Agentic AI platform — plug-and-play fraud detection + EMI recovery with open-source LLM support"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shailesh Yadav" }]
+keywords = ["bfsi", "banking", "fraud-detection", "emi-recovery", "agentic-ai", "llm", "plugin", "fintech"]
+
+[project.scripts]
+bfsi = "bfsi_ai.cli:app"
+bfsi-serve = "bfsi_ai.api.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

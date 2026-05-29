@@ -1,0 +1,7 @@
+customer_id,name,email,phone,country,risk_segment,do_not_call,kyc_complete,pep,sanctioned
+CUST-001,Asha Patel,asha@example.com,+919812345001,IN,low,0,1,0,0
+CUST-002,Rahul Verma,rahul@example.com,+919812345002,IN,medium,0,1,0,0
+CUST-003,Priya Singh,priya@example.com,+919812345003,IN,high,0,1,1,0
+CUST-004,Vikram Iyer,vikram@example.com,+919812345004,IN,medium,1,0,0,0
+CUST-005,Lila Khan,lila@example.com,+919812345005,IN,low,0,1,0,0
+CUST-006,Test Sanctioned,blocked@example.com,+919812345006,RU,high,0,1,0,1

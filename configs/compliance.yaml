@@ -1,0 +1,25 @@
+# AML / KYC / sanctions checks. Used by the ComplianceAgent before any
+# customer-facing action is taken.
+
+version: 1
+
+kyc:
+  required_fields: [name, dob, govt_id_type, govt_id_number, address, phone, email]
+  govt_id_types: [aadhaar, pan, passport, driving_license]
+
+aml:
+  cash_threshold_inr: 1000000
+  structuring_window_days: 30
+  structuring_threshold_inr: 900000
+  high_risk_countries: [KP, IR, SY, CU, RU]
+  pep_screen: true
+
+sanctions:
+  lists: [OFAC_SDN, EU_CONSOLIDATED, UN_SECURITY_COUNCIL]
+  refresh_hours: 24
+
+reporting:
+  ctr_required_above_inr: 1000000      # Cash Transaction Report
+  str_required_when:                    # Suspicious Transaction Report
+    - score_above: 0.7
+    - structuring: true

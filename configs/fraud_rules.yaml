@@ -1,0 +1,64 @@
+# Fraud detection rules. Each rule contributes a weighted score in [0, 1].
+# Total score is sum of contributions, clipped to [0, 1].
+
+version: 1
+
+rules:
+  - id: F001
+    name: high_amount_anomaly
+    weight: 0.30
+    description: Transaction amount > N standard deviations above customer mean.
+    params:
+      stddev_multiplier: 3.0
+      min_history: 5
+
+  - id: F002
+    name: velocity_breach
+    weight: 0.25
+    description: More than `max_txns` transactions in `window_minutes`.
+    params:
+      max_txns: 5
+      window_minutes: 10
+
+  - id: F003
+    name: impossible_travel
+    weight: 0.40
+    description: Two transactions in different countries within `min_minutes`.
+    params:
+      min_minutes: 60
+
+  - id: F004
+    name: new_country
+    weight: 0.10
+    description: Transaction from a country never seen in customer history.
+
+  - id: F005
+    name: high_risk_merchant_category
+    weight: 0.10
+    description: Merchant category code is in the high-risk allowlist.
+    params:
+      mcc_blocklist: ["7995", "6051", "5967", "4829"]  # gambling, crypto, adult, money transfer
+
+  - id: F006
+    name: card_not_present_with_new_device
+    weight: 0.15
+    description: CNP transaction from a device fingerprint not seen before.
+
+  - id: F007
+    name: round_amount_pattern
+    weight: 0.05
+    description: Suspiciously round amount (e.g. exactly 5000) — common in money mule patterns.
+    params:
+      thresholds: [5000, 10000, 25000, 50000, 100000]
+
+# Score → action mapping. Higher score triggers stricter response.
+actions:
+  - threshold: 0.85
+    action: block
+    notify: true
+  - threshold: 0.5
+    action: review
+    notify: true
+  - threshold: 0.25
+    action: monitor
+    notify: false

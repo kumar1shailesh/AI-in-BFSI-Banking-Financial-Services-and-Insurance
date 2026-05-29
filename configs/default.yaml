@@ -1,0 +1,55 @@
+# Main configuration — selects which plugins are active and tunes runtime
+# behavior. Every key can be overridden by environment variables (see
+# bfsi_ai/config.py for the mapping).
+
+version: 1
+
+# ─────────────────────────────── plugin selection ───────────────────────────
+plugins:
+  llm: ollama            # ollama (default, open-source) | openai | anthropic | mock
+  data: csv              # csv | postgres | rest
+  notification: log      # log | webhook | email | sms | slack
+  risk: rule_based       # rule_based | ml | hybrid
+
+llm:
+  ollama:
+    base_url: http://localhost:11434
+    model: llama3.1:8b
+    temperature: 0.2
+    timeout_seconds: 60
+  openai:
+    model: gpt-4o-mini
+    temperature: 0.2
+  anthropic:
+    model: claude-sonnet-4-5
+    temperature: 0.2
+
+data:
+  csv:
+    transactions_path: ./data/sample_transactions.csv
+    loans_path: ./data/sample_loans.csv
+    customers_path: ./data/sample_customers.csv
+
+# ─────────────────────────────── agent settings ─────────────────────────────
+agents:
+  orchestrator:
+    enabled: true
+  fraud:
+    enabled: true
+    auto_block_score: 0.85
+    review_score: 0.5
+  emi_recovery:
+    enabled: true
+    grace_days: 5
+  risk:
+    enabled: true
+  compliance:
+    enabled: true
+
+# ─────────────────────────────── runtime knobs ──────────────────────────────
+audit:
+  enabled: true
+  file: ./audit_log.jsonl
+
+reports:
+  output_dir: ./reports
